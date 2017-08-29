@@ -6,8 +6,11 @@ prod.deploymentMode = yarn-client
 wordCount.scala
 
 import org.apache.spark.SparkContext
+
 import org.apache.spark.SparkConf
+
 import org.apache.hadoop.fs._
+
 import com.typesafe.config._
 import scala.util.matching._
 
@@ -17,11 +20,8 @@ def main(args : Array[String]): Unit = {
 
 
   val props = ConfigFactory.load()
-  val conf = new SparkConf().
-    setAppName("Top N products" ).
-    setMaster(props.getConfig(args(0)).getString("deploymentMode"))
+  val conf = new SparkConf().setAppName("Top N products" ).setMaster(props.getConfig(args(0)).getString("deploymentMode"))
     val sc = new SparkContext(conf)
-
 
     val fileInput = args(1)
     val fileOutput = args(2)
