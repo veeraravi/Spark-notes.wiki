@@ -1,0 +1,39 @@
+http://www.infoobjects.com/2014/11/20/rdd-schemardd-mysql-and-joins/
+
+http://www.infoobjects.com/page/10/?s=SPARK
+Loading Database in MySQL
+You can skip this step if you have InfoObjects Big Data Sandbox.
+Download database dump files from here.
+shell &gt; tar -xjf employees_db-full-1.0.6.tar.bz2
+shell &gt; cd employees_db/
+shell &gt; mysql -t &lt; employees.sql
+Loading data from MySQL to HDFS
+You can skip this step if you have InfoObjects Big Data Sandbox.
+Since this is a simple dump of data in HDFS, let’s use Sqoop:
+shell &gt; sqoop import --connect jdbc:mysql://127.0.0.1/employees --username hduser --password vipassana --table departments --warehouse-dir /user/hive/warehouse --fields-terminated-by , --hive-import
+shell &gt; sqoop import --connect jdbc:mysql://127.0.0.1/employees --username hduser --password vipassana --table dept_emp --warehouse-dir /user/hive/warehouse --fields-terminated-by , --hive-import
+shell &gt; sqoop import --connect jdbc:mysql://127.0.0.1/employees --username hduser --password vipassana --table dept_manager --warehouse-dir /user/hive/warehouse --fields-terminated-by , --hive-import
+shell &gt; sqoop import --connect jdbc:mysql://127.0.0.1/employees --username hduser --password vipassana --table employees --warehouse-dir /user/hive/warehouse --fields-terminated-by , --hive-import
+shell &gt; sqoop import --connect jdbc:mysql://127.0.0.1/employees --username hduser --password vipassana --table salaries --warehouse-dir /user/hive/warehouse --fields-terminated-by , --hive-import
+shell &gt; sqoop import --connect jdbc:mysql://127.0.0.1/employees --username hduser --password vipassana --table titles --warehouse-dir /user/hive/warehouse --fields-terminated-by , --hive-import
+Loading RDDs
+Loading RDDs with initial data:
+scala &gt; val depts = sc.textFile("/user/hive/warehouse/departments")
+scala &gt; val dept_emp = sc.textFile("/user/hive/warehouse/dept_emp")
+scala &gt; val dept_manager = sc.textFile("/user/hive/warehouse/dept_manager")
+scala &gt; val employees = sc.textFile("/user/hive/warehouse/employees")
+scala &gt; val salaries = sc.textFile("/user/hive/warehouse/salaries")
+scala &gt; val titles = sc.textFile("/user/hive/warehouse/titles")
+It goes without saying do RDD.count action to make sure it got loaded correctly.
+Load Spark SQL
+scala &gt; val hc = new org.apache.spark.sql.hive.HiveContext(sc)
+scala &gt; import hc._
+Creating case classes:
+scala &gt; case class Department(dept_no:String,dept_name:String)
+scala &gt;
+Loading RDDs:
+scala &gt; val departments = sc.textFile("/user/hive/warehouse/departments").map(_.split(",")).map( d =&gt; Department(d(0),d(1)))
+Registering Tables:
+scala &gt; departments.registerTempTable("departments")
+Running some basic SQL (to kick the tires):
+scala &gt; hc.sql("select dept_no, dept_name from departments").collect.foreach(println)
