@@ -1,0 +1,4 @@
+/bin/spark-su‌​bmit \--class myapp.Main\ --master local[*] \ file:///C:/Users/pc/Desktop/eclipse/myjar.jar
+
+
+bin\spark-submit --class com.spark.wordcount.WordCount -- master local[*]   file:///C:\veera\sample\out\artifacts\sample_jar\sample.jar
