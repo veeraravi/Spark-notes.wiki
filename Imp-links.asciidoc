@@ -1,0 +1,12 @@
+http://blog.madhukaraphatak.com/categories/spark-two/
+https://github.com/phatak-dev/spark2.0-examples
+
+https://hortonworks.com/tutorial/getting-started-with-apache-zeppelin/
+
+https://databricks.com/blog/2017/08/31/cost-based-optimizer-in-apache-spark-2-2.html
+
+http://www.agildata.com/apache-spark-rdd-vs-dataframe-vs-dataset/
+
+http://why-not-learn-something.blogspot.co.uk/2016/07/apache-spark-rdd-vs-dataframe-vs-dataset.html
+
+https://blog.codecentric.de/en/2016/07/spark-2-0-datasets-case-classes/
