@@ -1,0 +1,45 @@
+http://why-not-learn-something.blogspot.co.uk/2016/07/apache-spark-rdd-vs-dataframe-vs-dataset.html
+
+
+hive> create external table tanveer.staging_orders (orderid int,order_date string) row format delimited fields terminated by ",";
+
+hive> create external table tanveer.production_orders (orderid string,order_date string) partitioned by (date_part string) row format delimited fields terminated by ',';
+
+
+hive> insert overwrite table tanveer.production_orders partition(date_part) select orderid, order_date,order_date as date_part from tanveer.staging_orders;
+
+http://fmv-v3-1924:8090/pages/viewpage.action?spaceKey=DataLake&title=Markets+Data+Lake+Home
+
+
+http://blog.madhukaraphatak.com/introduction-to-spark-two-part-1/
+
+http://blog.madhukaraphatak.com/introduction-to-spark-two-part-2/
+
+https://github.com/phatak-dev/spark2.0-examples/blob/master/src/main/scala/com/madhukaraphatak/examples/sparktwo/SparkSessionExample.scala
+
+
+https://www.brighttalk.com/webcast/12891/202021
+
+https://blog.knoldus.com/
+
+
+http://datastrophic.io/core-concepts-architecture-and-internals-of-apache-spark/
+
+http://www.thecloudavenue.com/2017/07/
+
+http://letsprog.com/apache-spark-tutorial-rdd-transformation-action-examples/
+https://databricks.gitbooks.io/databricks-spark-knowledge-base/content/best_practices/prefer_reducebykey_over_groupbykey.html
+
+===============================
+
+http://www.itversity.com/courses/learn-python-for-spark/
+
+http://www.itversity.com/courses/apache-spark-using-python/
+
+https://gist.github.com/itversity
+
+http://www.itversity.com/lessons/problem-3-sql-and-avro-evolution/
+
+http://www.itversity.com/courses/cca-spark-and-hadoop-developer-preparation-plan/
+
+
