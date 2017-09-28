@@ -10,3 +10,8 @@ http://www.agildata.com/apache-spark-rdd-vs-dataframe-vs-dataset/
 http://why-not-learn-something.blogspot.co.uk/2016/07/apache-spark-rdd-vs-dataframe-vs-dataset.html
 
 https://blog.codecentric.de/en/2016/07/spark-2-0-datasets-case-classes/
+
+http://www.sparkexpert.com/2015/04/17/save-apache-spark-dataframe-to-database/
+https://people.csail.mit.edu/matei/papers/2015/sigmod_spark_sql.pdf
+
+https://www.google.co.uk/search?q=spark+to+rdbms&oq=spark+to+rdbms&aqs=chrome..69i57j0l2.16968j0j4&sourceid=chrome&es_sm=93&ie=UTF-8
