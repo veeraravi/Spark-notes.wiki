@@ -1,3 +1,6 @@
+
+http://spark.apache.org/docs/latest/sql-programming-guide.html
+
 http://blog.madhukaraphatak.com/categories/spark-two/
 https://github.com/phatak-dev/spark2.0-examples
 
