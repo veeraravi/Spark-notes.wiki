@@ -18,3 +18,4 @@ https://www.google.co.uk/search?q=spark+to+rdbms&oq=spark+to+rdbms&aqs=chrome..6
 
 https://docs.databricks.com/spark/latest/dataframes-datasets/introduction-to-datasets.html
 
+https://docs.databricks.com/spark/latest/data-sources/read-avro.html
