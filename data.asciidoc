@@ -1,0 +1,17 @@
+studenttsv.tsv
+Alice	Math	18
+Bob	CS	19
+Carl	Math	21
+
+student.json
+
+[{"name":"Alice", "dept":"Math"}
+{"name":"Bob", "dept":"CS"}
+{"name":"Carl", "dept":"Math"}
+]
+
+student.csv
+id,width,height,depth,material,color
+1,1.0,1.0,1.0,wood,brown
+2,2.0,2.0,2.0,glass,green
+3,3.0,3.0,3.0,metal,blue
