@@ -1,6 +1,11 @@
 
 http://spark.apache.org/docs/latest/sql-programming-guide.html
 
+https://databricks.com/blog/2016/01/04/introducing-apache-spark-datasets.html
+https://docs.cloud.databricks.com/docs/spark/1.6/index.html#examples/Star%20Expansion%20in%20SQL%20and%20DataFrames.html
+
+https://blog.codecentric.de/en/2016/07/spark-2-0-datasets-case-classes/
+
 http://blog.madhukaraphatak.com/categories/spark-two/
 https://github.com/phatak-dev/spark2.0-examples
 
