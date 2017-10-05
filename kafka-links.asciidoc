@@ -1,0 +1,6 @@
+http://bytepadding.com/category/big-data/apache-kafka/
+https://www.javaworld.com/article/3060078/big-data/big-data-messaging-with-kafka-part-1.html
+
+http://cloudurable.com/blog/kafka-tutorial-kafka-producer/index.html
+
+https://dzone.com/articles/kafka-producer-in-java
