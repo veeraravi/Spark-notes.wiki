@@ -5,6 +5,11 @@ https://hortonworks.com/tutorial/setting-up-a-spark-development-environment-with
 ======SPARK-AVRO===
 https://docs.databricks.com/spark/latest/data-sources/read-avro.html
 
+===SPARK to DB==
+http://www.sparkexpert.com/2015/04/17/save-apache-spark-dataframe-to-database/
+https://people.csail.mit.edu/matei/papers/2015/sigmod_spark_sql.pdf
+https://forums.databricks.com/questions/8736/get-mysqlrdbms-data-using-spark-streaming.html
+
 ====Dataset===
 http://xinhstechblog.blogspot.co.uk/2016/07/
 https://databricks.com/blog/2016/01/04/introducing-apache-spark-datasets.html
@@ -31,3 +36,17 @@ https://dzone.com/articles/kafka-producer-in-java
 https://bighadoop.wordpress.com/2013/06/02/hadoop-rest-api-webhdfs/
 https://hortonworks.com/blog/webhdfs-http-rest-access-to-hdfs/
 http://pivotalhd.docs.pivotal.io/docs/using-webhdfs-rest-api.html
+
+
+=======off heap ===
+https://dzone.com/articles/heap-vs-heap-memory-usage
+https://stackoverflow.com/questions/43330902/spark-off-heap-memory-config-and-tungsten
+https://www.pgs-soft.com/spark-memory-management-part-1-push-it-to-the-limits/
+
+=== OOZIE====
+https://oozie.apache.org/docs/3.3.2/DG_CommandLineTool.html
+
++++SERDE===
+
+https://www.packtpub.com/mapt/book/big_data_and_business_intelligence/9781782161080/6/ch06lvl1sec70/serialization-and-deserialization-formats-and-data-types
+
