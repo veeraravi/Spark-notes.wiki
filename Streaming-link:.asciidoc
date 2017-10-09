@@ -50,3 +50,5 @@ https://oozie.apache.org/docs/3.3.2/DG_CommandLineTool.html
 
 https://www.packtpub.com/mapt/book/big_data_and_business_intelligence/9781782161080/6/ch06lvl1sec70/serialization-and-deserialization-formats-and-data-types
 
+====HBASE===
+https://sematext.com/blog/hbase-backup-options/
