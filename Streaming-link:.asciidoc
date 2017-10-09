@@ -1,0 +1,33 @@
+=====Spark setup=================
+http://letsprog.com/apache-spark-tutorial-java-maven-eclipse/
+https://hortonworks.com/tutorial/setting-up-a-spark-development-environment-with-java/
+
+======SPARK-AVRO===
+https://docs.databricks.com/spark/latest/data-sources/read-avro.html
+
+====Dataset===
+http://xinhstechblog.blogspot.co.uk/2016/07/
+https://databricks.com/blog/2016/01/04/introducing-apache-spark-datasets.html
+https://www.linkedin.com/pulse/apache-spark-rdd-vs-dataframe-dataset-chandan-prakash
+https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-sql-StructType.html
+http://why-not-learn-something.blogspot.co.uk/2016/07/apache-spark-rdd-vs-dataframe-vs-dataset.html
+http://www.agildata.com/apache-spark-rdd-vs-dataframe-vs-dataset/
+https://databricks.com/blog/2016/01/04/introducing-apache-spark-datasets.html
+https://databricks.com/blog/2017/08/31/cost-based-optimizer-in-apache-spark-2-2.html
+http://www.kdnuggets.com/2016/02/apache-spark-rdd-dataframe-dataset.html
+https://blog.codecentric.de/en/2016/07/spark-2-0-datasets-case-classes/
+
+http://blog.madhukaraphatak.com/introduction-to-spark-two-part-2/
+http://blog.madhukaraphatak.com/categories/spark-two/
+https://github.com/phatak-dev/spark2.0-examples/blob/master/src/main/scala/com/madhukaraphatak/examples/sparktwo/DatasetVsDataFrame.scala
+https://hortonworks.com/tutorial/learning-spark-sql-with-zeppelin/
+
+===KAKFKA====
+https://www.javaworld.com/article/3060078/big-data/big-data-messaging-with-kafka-part-1.html
+http://cloudurable.com/blog/kafka-tutorial-kafka-producer/index.html
+https://dzone.com/articles/kafka-producer-in-java
+
+==WEB HDFS===
+https://bighadoop.wordpress.com/2013/06/02/hadoop-rest-api-webhdfs/
+https://hortonworks.com/blog/webhdfs-http-rest-access-to-hdfs/
+http://pivotalhd.docs.pivotal.io/docs/using-webhdfs-rest-api.html
