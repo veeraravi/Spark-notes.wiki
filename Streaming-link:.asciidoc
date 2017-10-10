@@ -1,3 +1,14 @@
+====Streaming====
+http://spark.apache.org/docs/1.6.2/streaming-programming-guide.html#a-quick-example
+http://spark.apache.org/docs/1.6.2/api/scala/index.html#org.apache.spark.streaming.StreamingContext
+https://prateekvjoshi.com/2015/12/22/analyzing-real-time-data-with-spark-streaming-in-python/
+https://prateekvjoshi.com/2015/12/29/performing-windowed-computations-on-streaming-data-using-spark-in-python/
+http://henning.kropponline.de/2015/03/22/spark-streaming-simple-example/
+http://www.techsquids.com/bd/spark-socket-streaming-example-windows/
+
+======= Cassandra =====
+https://teddyma.gitbooks.io/learncassandra/content/about/the_cap_theorem.html
+
 =====Spark setup=================
 http://letsprog.com/apache-spark-tutorial-java-maven-eclipse/
 https://hortonworks.com/tutorial/setting-up-a-spark-development-environment-with-java/
