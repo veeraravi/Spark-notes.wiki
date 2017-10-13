@@ -1,3 +1,4 @@
+https://docs.databricks.com/spark/latest/rdd-streaming/tips-for-running-streaming-apps-in-databricks.html
 https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-sql-Dataset.html
 https://github.com/hyzhangsf/stat133-1/tree/master/datasets
 http://spark.apache.org/docs/latest/sql-programming-guide.html
