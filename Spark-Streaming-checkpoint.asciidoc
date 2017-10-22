@@ -1,0 +1,1 @@
+http://aseigneurin.github.io/2016/05/07/spark-kafka-achieving-zero-data-loss.html
