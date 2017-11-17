@@ -10,3 +10,5 @@ http://quicktechie.com/cs/cloudera-certification-exam/538-cca175-cloudera-and-sp
 https://www.scala-lang.org/docu/files/ScalaTutorial.pdf
 http://people.cs.ksu.edu/~schmidt/705a/Scala/scala_tutorial.pdf
 https://www.scala-exercises.org/
+
+https://www.scala-exercises.org/scala_tutorial/definitions_and_evaluation
