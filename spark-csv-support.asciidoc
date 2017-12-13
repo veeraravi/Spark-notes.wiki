@@ -55,11 +55,22 @@ newdf.show
 
 import org.apache.spark.sql.functions._
 val sqlcont = new org.apache.spark.sql.SQLContext(sc)
-val inputfile = sqlContext.read.format("com.databricks.spark.csv").option("header", "true").option("inferSchema", "true").load("/home/datalake/emp.csv")
+val inputfile = sqlContext.read.format("com.databricks.spark.csv").option("header", "true").option("inferSchema", "false").option("dateFormat", "yyyyMMdd").load("/home/datalake/emp.csv")
 
-val datecheck = udf {(dob: String) => 
-  if(dob.equals("00000000")) "null" else dob
+val datecheck = udf {(strDate: String) => 
+  if(strDate.equals("00000000")) "null" else strDate
 }
-val newdf = df1.withColumn("dob", datecheck(inputfile("dob")))
+val newdf = inputfile.withColumn("excl_date", datecheck(inputfile("excl_date"))).withColumn("rein_date", datecheck(inputfile("rein_date"))).withColumn("waiver_date", datecheck(inputfile("waiver_date"))).withColumn("npi", datecheck(inputfile("npi")))
+
+
 newdf.show()
 newdf.write.format("com.databricks.spark.csv").option("header", "true").save("outputpath")
+
+====alternatve===
+def parseDate(d:String):Date = {
+    val format = new java.text.SimpleDateFormat("yyyyMMdd")
+    format.parse(d)
+}
+
+====alternate2===
+newdf.withColumn("excel_date", to_date(unix_timestamp($"date", "yyyymmdd").cast("timestamp"))).withColumn("rein_date", to_date(unix_timestamp($"date", "yyyymmdd").cast("timestamp"))).withColumn("waiver_date", to_date(unix_timestamp($"date", "yyyymmdd").cast("timestamp"))).withColumn("npi", to_date(unix_timestamp($"date", "yyyymmdd").cast("timestamp")))
