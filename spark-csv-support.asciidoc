@@ -62,3 +62,4 @@ val datecheck = udf {(dob: String) =>
 }
 val newdf = df1.withColumn("dob", datecheck(inputfile("dob")))
 newdf.show()
+newdf.write.format("com.databricks.spark.csv").option("header", "true").save("outputpath")
