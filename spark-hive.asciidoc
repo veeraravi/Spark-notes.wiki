@@ -1,0 +1,12 @@
+ create table oig_leie(LASTNAME string,FIRSTNAME string, MIDNAME string, BUSNAME string, GENERAL string, SPECIALTY string, UPIN string, NPI string, DOB string, ADDRESS string, CITY string, STATE string, ZIP string, EXCLTYPE string, EXCLDATE string, REINDATE string, WAIVERDATE string,WVRSTATE string) row format serde 'org.apache.hadoop.hive.serde2.OpenCSVSerde' stored as textfile location '/datalake/retail_db/leie/' TBLPROPERTIES('serialization.null.format' = '','skip.header.line.count' = '1');
+
+sqlContext.udf.register("dateValidation_udf", (strDate: String) => if(strDate.equals("0")) null else strDate)
+
+val oig_leie_df = sqlContext.sql("select * from retail_db.oig_leie")
+
+oig_leie_df.registerTempTable("oig_leie_tmp")
+
+val oig_leie_finalDF =  sqlContext.sql("""
+  SELECT EXCLTYPE as excl_type, TO_DATE(CAST(UNIX_TIMESTAMP(dateValidation_udf(EXCLDATE), 'yyyyMMdd') AS TIMESTAMP)) AS excl_date,TO_DATE(CAST(UNIX_TIMESTAMP(dateValidation_udf(REINDATE), 'yyyyMMdd') AS TIMESTAMP)) AS rein_date,TO_DATE(CAST(UNIX_TIMESTAMP(dateValidation_udf(WAIVERDATE), 'yyyyMMdd') AS TIMESTAMP)) AS waiver_date,WVRSTATE as wvr_state from oig_leie_tmp"""
+  
+oig_leie_finalDF.drop("oig_leie_tmp").write.mode("overwrite").saveAsTable("retail_db.oig_leie_clean")
