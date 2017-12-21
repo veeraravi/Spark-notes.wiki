@@ -1,0 +1,44 @@
+import sqlContext.implicits._ 
+
+//val df = sqlContext.sql("select * from entity_assignment");
+//df.registerTempTable("entity_assignment_tmp")
+
+ val ea_df = sqlContext.sql("select * from entity_assignment").filter(ea_df["active"] == True).filter(ea_df("record_type")  !== 'E');
+ ea_df.registerTempTable("entity_assignment_tmp");
+ 
+ val xwalk_Df = sqlContext.sql("select * from cactus_qnxt_state_crosswalk");
+ xwalk_Df.registerTempTable("cactus_qnxt_state_crosswalk_tmp");
+ 
+ val refDf =  sqlContext.sql("select * from reftable");
+ refDf.registerTempTable("refTable_tmp");
+ 
+ var temp_join_df = sqlContext.sql("""select cqsc.state_id, cqsc.cactus_state_id from cactus_qnxt_state_crosswalk_tmp cqsc left join entity_assignment_tmp es on es.entity_k = cqsc.entity_k;""");
+ 
+ val cactus_state_id = ("CA","FL","IL","MI","NM","NY","OH","PR","SC","TX","UT","WA","WI");
+ 
+ temp_join_df = temp_join_df.filter(temp_join_df("cactus_state_id".isin(cactus_state_id:_*)))
+ 
+
+ 
+ 
+ select ref.description from reftable ref left join entity_assignment es on es.assignment_rtk = ref.reftable_k;
+ 
+ filter  description
+ 
+
+ filter function: {description -> description.contains("Molina Healthcare")}, args: ["entity_description"] 
+ 
+ select ref.description,ref.credentialing_status from reftable ref left join entity_assignment es on es.status_rtk = ref.reftable_k;
+ 
+ //Now bring in the credentialing status description from the reftable.
+ leftJoin ("status_rtk") {
+  table "Data_Catalog/Corporate/clean/cactus/reftable", key: ["reftable_k"], columns: ["description" : "credentialing_status"]
+ }
+ 
+ filter "credentialing_status", exclude: ["Initial Applicant"]
+ filter "last_credentialing_date", exclude: [null]
+ 
+ distinct columns: ["provider_k", "cactus_state_id", "entity_description", "credentialing_status"]
+ 
+ 
+}
