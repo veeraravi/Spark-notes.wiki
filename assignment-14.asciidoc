@@ -1,0 +1,49 @@
+import org.apache.spark.sql.functions._;
+
+sqlContext.udf.register("nullCheck", (id: String) => if(id.equals("null")) 0 else 1)
+val affiliationDF = sqlContext.sql("select * from affiliation");
+//val result1 = affiliationDF.withColumn("active_affiliation_flag",nullCheck(affiliationDF(col("affiliation_id"))))
+
+val result1 = affiliationDF.withColumn("active_affiliation_flag", when($"active_affiliation_flag".isNull, 0).otherwise(1))
+
+//filter function: {start, end -> NOW.isAfter(start) && NOW.isBefore(end)}, args: ["eff_date", "term_date"]
+
+var result2 = result1.groupBy(col("err_state_id"),col("prov_id")).agg(round(sum("active_affiliation_flag"),2).alias("affils_as_provider_active_count"),countDistinct("affil_type").alias("affils_as_provider_active"),countDistinct("payflag").alias("affils_payflag_active"));
+
+result2.write.mode("overwrite").saveAsTable("external_db.affil_type_as_provider_active")
+
+//filter function: {start, end -> NOW.isAfter(start) && NOW.isBefore(end)}, args: ["eff_date", "term_date"]
+
+var result3 = result1.groupBy(col("err_state_id"),col("affiliate_id")).agg(round(sum("active_affiliation_flag"),2).alias("affils_as_affiliate_active_count"),countDistinct("affil_type").alias("affils_as_affiliate_active"));
+result3.write.mode("overwrite").saveAsTable("external_db.affil_type_as_affiliate_active")
+
+var result4 = affiliationDF.groupBy(col("err_state_id"),col("prov_id")).agg(countDistinct("affil_type").alias("affils_as_provider_all"),countDistinct("payflag").alias("affils_payflag_all"));
+
+result4.write.mode("overwrite").saveAsTable("external_db.affil_type_as_provider_all")
+
+
+var result5 = affiliationDF.groupBy(col("err_state_id"),col("affiliate_id")).agg(countDistinct("affil_type").alias("affils_as_affiliate_all"));
+result5.write.mode("overwrite").saveAsTable("external_db.affil_type_as_affiliate_all")
+
+
+/**
+ * Generate helper fields for affiliation counts with different criteria
+ */
+// Add helper column for active_affiliation and capitalize affil_type
+//src=src.withColumn(columnName, lower(col(columnName)));
+
+
+
+val affiliationDF = sqlContext.sql("select * from affiliation").filter("affil_type is not null").withColumn("affil_type", upper(col("affil_type")))
+
+
+ //newColumn "active_affiliation_flag", function: { eff, term -> (NOW.isAfter(eff) && NOW.isBefore(term)) ? 1 : 0 }, args: ["eff_date", "term_date"], type: "Integer"
+
+var result6 =affiliationDF.withColumn("active_affiliation_flag",......)
+
+result6.write.mode("overwrite").saveAsTable("external_db.affiliation_standardized")
+
+// Generate (err_state_id, affiliate_id, affil_type, count...) tuples
+
+
+
