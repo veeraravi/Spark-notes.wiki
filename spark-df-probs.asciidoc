@@ -1,0 +1,32 @@
+AFAIk you need to call withColumn twice (once for each new column). But if your udf is computationally expensive, you can avoid to call it twice with storing the "complex" result in a temporary column and then "unpacking" the result e.g. using the apply method of column (which gives access to the array element):
+
+val myUDf = udf((s:String) => Array(s.toUpperCase(),s.toLowerCase()))
+
+val df = sc.parallelize(Seq("Peter","John")).toDF("name")
+
+val newDf = df
+  .withColumn("udfResult",myUDf(col("name")))
+  .withColumn("uppercaseColumn", col("udfResult")(0))
+  .withColumn("lowercaseColumn", col("udfResult")(1))
+  .drop("udfResult")
+
+newDf.show()
+gives
+
++-----+---------------+---------------+
+| name|uppercaseColumn|lowercaseColumn|
++-----+---------------+---------------+
+|Peter|          PETER|          peter|
+| John|           JOHN|           john|
++-----+---------------+---------------+
+I do this quite often, but not using arrays but using case classes or tuples as a result from the udf
+
+EDIT:
+
+With an UDF returning a tuple, the unpacking would look like this:
+
+val newDf = df
+    .withColumn("udfResult",myUDf(col("name")))
+    .withColumn("lowercaseColumn", col("udfResult._1"))
+    .withColumn("uppercaseColumn", col("udfResult._2"))
+    .drop("udfResult")
