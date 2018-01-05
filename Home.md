@@ -5,3 +5,10 @@ http://datastrophic.io/core-concepts-architecture-and-internals-of-apache-spark/
 https://medium.com/@mrpowers/dealing-with-null-in-spark-cfdbb12f231e
 
 https://hortonworks.com/tutorial/dataframe-and-dataset-examples-in-spark-repl/
+
+https://www.linkedin.com/today/author/iamabhishekchoudhary
+
+https://www.linkedin.com/pulse/apache-spark-big-data-dataframe-things-know-abhishek-choudhary
+http://alvincjin.blogspot.co.uk/search/label/Spark?updated-max=2016-01-15T15:37:00-05:00&max-results=20&start=14&by-date=false
+http://alvincjin.blogspot.co.uk/search/label/Spark
+http://arun-teaches-u-tech.blogspot.co.uk/p/cca-175-prep-problem-scenario-1.html
