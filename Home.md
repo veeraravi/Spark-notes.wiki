@@ -15,3 +15,6 @@ http://alvincjin.blogspot.co.uk/search/label/Spark
 http://arun-teaches-u-tech.blogspot.co.uk/p/cca-175-prep-problem-scenario-1.html
 
 http://edureka.freshdesk.com/support/solutions/articles/4000077779-spark-assignments-
+
+http://edureka.freshdesk.com/support/solutions/articles/4000077778-spark-project
+http://edureka.freshdesk.com/support/solutions/articles/4000103463-maven-with-spark-and-scala
