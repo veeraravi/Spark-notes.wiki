@@ -18,3 +18,9 @@ http://edureka.freshdesk.com/support/solutions/articles/4000077779-spark-assignm
 
 http://edureka.freshdesk.com/support/solutions/articles/4000077778-spark-project
 http://edureka.freshdesk.com/support/solutions/articles/4000103463-maven-with-spark-and-scala
+
+
+
+https://stackoverflow.com/questions/37189802/how-to-convert-a-dataframe-column-to-sequence
+
+http://daily-scala.blogspot.co.uk/2009/10/groupby-collection-processing.html
