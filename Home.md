@@ -1,4 +1,8 @@
 Welcome to the Spark-notes wiki!
+Complete RDD functions:
+
+http://homepage.cs.latrobe.edu.au/zhe/ZhenHeSparkRDDAPIExamples.html
+
 https://github.com/JerryLead/SparkInternals/blob/master/markdown/english/0-Introduction.md
 https://lets-do-something-big.blogspot.in/2016/06/custom-udf-in-apache-spark.html
 http://datastrophic.io/core-concepts-architecture-and-internals-of-apache-spark/
