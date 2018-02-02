@@ -1,3 +1,5 @@
+http://www.openkb.info/2015/01/scala-on-spark-cheatsheet.html
+
 1. Define a object with main function -- Helloworld.
 
 object HelloWorld {
