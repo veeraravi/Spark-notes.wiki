@@ -1,0 +1,40 @@
+Mappartitions is a transformation that is similar to Map.
+
+In Map, a function is applied to each and every element of an RDD and returns each and every other element of the resultant RDD. In the case of mapPartitions, instead of each element, the function is applied to each partition of RDD and returns multiple elements of the resultant RDD. In mapPartitions transformation, the performance is improved since the object creation is eliminated for each and every element as in map transformation.
+
+Since the mapPartitions transformation works on each partition, it takes an iterator of string or int values as an input for a partition.
+
+Consider the following example:
+
+val data = sc.parallelize(List(1,2,3,4,5,6,7,8), 2)
+
+Map:
+
+def sumfuncmap(numbers : Int) : Int =
+{
+var sum = 1
+
+return sum + numbers
+}
+
+data.map(sumfuncmap).collect
+
+returns Array[Int] = Array(2, 3, 4, 5, 6, 7, 8, 9)         //Applied to each and every element
+MapPartitions:
+
+def sumfuncpartition(numbers : Iterator[Int]) : Iterator[Int] =
+{
+var sum = 1
+while(numbers.hasNext)
+{
+sum = sum + numbers.next()
+}
+return Iterator(sum)
+}
+
+data.mapPartitions(sumfuncpartition).collect
+
+returns
+
+Array[Int] = Array(11, 27)         // Applied to each and every element partition-wise
+MapPartitionsWithIndex is similar to mapPartitions, except that it takes one more argument as input, which is the index of the partition.
