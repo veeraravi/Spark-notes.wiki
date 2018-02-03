@@ -3,6 +3,8 @@ Complete RDD functions:
 
 http://homepage.cs.latrobe.edu.au/zhe/ZhenHeSparkRDDAPIExamples.html
 
+https://github.com/vaquarkhan -- more notes
+
 https://codeload.github.com/AgilData/spark-rdd-dataframe-dataset/zip/master
 https://github.com/JerryLead/SparkInternals/blob/master/markdown/english/0-Introduction.md
 https://lets-do-something-big.blogspot.in/2016/06/custom-udf-in-apache-spark.html
