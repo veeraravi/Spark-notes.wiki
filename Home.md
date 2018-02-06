@@ -9,7 +9,7 @@ datframe: http://sqlandhadoop.com/spark-dataframe-alias-as/
 https://docs.databricks.com/spark/latest/dataframes-datasets/complex-nested-data.html
 https://docs.databricks.com/spark/latest/faq/join-two-dataframes-duplicated-column.html
 https://docs.databricks.com/spark/latest/dataframes-datasets/introduction-to-dataframes-scala.html
-
+https://www.linkedin.com/pulse/custom-udf-apache-spark-harjeet-kumar
 https://codeload.github.com/AgilData/spark-rdd-dataframe-dataset/zip/master
 https://github.com/JerryLead/SparkInternals/blob/master/markdown/english/0-Introduction.md
 https://lets-do-something-big.blogspot.in/2016/06/custom-udf-in-apache-spark.html
