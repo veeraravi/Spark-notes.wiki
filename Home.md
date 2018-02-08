@@ -1,5 +1,9 @@
 Welcome to the Spark-notes wiki!
 Complete RDD functions:
+
+http://cloudurable.com/ppt/6-kafka-consumers-advanced.pdf
+
+
 https://github.com/spirom/LearningSpark/tree/master/src/main/scala
 http://homepage.cs.latrobe.edu.au/zhe/ZhenHeSparkRDDAPIExamples.html
 
