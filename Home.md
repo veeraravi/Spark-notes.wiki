@@ -2,7 +2,7 @@ Welcome to the Spark-notes wiki!
 Complete RDD functions:
 
 http://cloudurable.com/ppt/6-kafka-consumers-advanced.pdf
-
+https://docs.databricks.com/spark/latest/dataframes-datasets/introduction-to-dataframes-scala.html
 
 https://github.com/spirom/LearningSpark/tree/master/src/main/scala
 http://homepage.cs.latrobe.edu.au/zhe/ZhenHeSparkRDDAPIExamples.html
@@ -24,7 +24,7 @@ https://medium.com/@mrpowers/dealing-with-null-in-spark-cfdbb12f231e
 https://hortonworks.com/tutorial/dataframe-and-dataset-examples-in-spark-repl/
 
 https://www.linkedin.com/today/author/iamabhishekchoudhary
-
+https://github.com/spirom/LearningSpark/blob/master/src/main/scala/dataframe/UDF.scala
 https://www.linkedin.com/pulse/apache-spark-big-data-dataframe-things-know-abhishek-choudhary
 http://alvincjin.blogspot.co.uk/search/label/Spark?updated-max=2016-01-15T15:37:00-05:00&max-results=20&start=14&by-date=false
 http://alvincjin.blogspot.co.uk/search/label/Spark
@@ -35,7 +35,7 @@ http://edureka.freshdesk.com/support/solutions/articles/4000077779-spark-assignm
 http://edureka.freshdesk.com/support/solutions/articles/4000077778-spark-project
 http://edureka.freshdesk.com/support/solutions/articles/4000103463-maven-with-spark-and-scala
 
-
+https://www.linkedin.com/pulse/spark-performance-tuning-harjeet-kumar?trk=portfolio_article-card_title
 
 https://stackoverflow.com/questions/37189802/how-to-convert-a-dataframe-column-to-sequence
 
