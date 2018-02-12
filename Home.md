@@ -1,5 +1,9 @@
 Welcome to the Spark-notes wiki!
 Complete RDD functions:
+https://learning.acm.org/webinar_pdfs/MateiZaharia_Webinar_121715.pdf
+http://asiandatascience.com/wp-content/uploads/2017/12/Data-Scientists-Guide-to-Apache-Spark.pdf
+https://www.cloudera.com/documentation/enterprise/5-6-x/PDF/cloudera-spark.pdf
+https://arxiv.org/ftp/arxiv/papers/1403/1403.3375.pdf
 
 http://cloudurable.com/ppt/6-kafka-consumers-advanced.pdf
 https://docs.databricks.com/spark/latest/dataframes-datasets/introduction-to-dataframes-scala.html
