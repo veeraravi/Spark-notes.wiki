@@ -1,0 +1,83 @@
+import java.sql.{Date, Timestamp}
+import java.text.SimpleDateFormat
+import java.util.Locale
+
+import org.apache.spark.sql.functions._
+import org.apache.spark.sql.test.SharedSQLContext
+
+// Given a list of rows with true or false values for whether that claim is within the last 12 months,
+// counts the number of true values.
+def claimCountLast12MonthAggregator = { tuples -> 
+    return tuples.parallelStream().map({tuple -> tuple.get(0)}).filter({val -> val}).count()
+}
+
+
+
+
+var prov_cost = sqlContext.sql("select * from qnxt.claim")
+
+prov_cost = prov_cost.withColumnRenamed("state_id", "err_state_id");
+
+var err_aff = sqlContext.sql("select * from qnxt.affiliation")
+var err_prov = sqlContext.sql("select * from qnxt.err_provider")
+
+prov_cost.registerTempTable("prov_cost_tmp")
+err_aff.registerTempTable("err_aff_tmp")
+err_prov.registerTempTable("err_prov_tmp")
+
+var joined_df = sqlContext.sql("select pc.*,ea.affiliate_id,ep.provid as pay_to_provider_id,ep.fullname as pay_to_provider_name from prov_cost_tmp pc left join err_aff_tmp ea on pc.state = ea.state and pc.affiliate_id = ea.affiliate_id left join err_prov_tmp ep on pc.state = ep.state and pc.affiliate_id = ep.provid");
+
+
+joined_df = sqlContext.sql("select pc.*,ep.provid as rendering_provider_id, ep.fullname as rendering_provider_name from prov_cost_tmp pc left join pc.state = ep.state and pc.provid = ep.provid");
+
+
+joined_df = joined_df.withColumn("claim_activity_12_months",months_between(current_date(), col("start_date")) < 12)
+
+joined_df = joined_df.withColumn("claim_activity_24_months",months_between(current_date(), col("start_date")) < 24)
+
+joined_df = joined_df.withColumn("provider_cost_12_months",months_between(current_date(),col("start_date")) > 12 && "YES".equalsIgnoreCase(status)? total_paid : 0d)
+
+joined_df = joined_df.withColumn("provider_cost_24_months",months_between(current_date(),col("start_date")) > 12 && "YES".equalsIgnoreCase(status)? total_paid : 0d)
+
+joined_df.registerTempTable("provider_costs_tmp")
+
+
+var pay_to_prov_costs = sqlContext.sql("select * from provider_costs_tmp")
+
+pay_to_prov_costs = sqlContext.sql("select pc.*,max(pc.claim_activity_12_months) as pay_to_provider_claim_activity_12_months,max(pc.claim_activity_24_months) as pay_to_provider_claim_activity_24_months,sum(pc.provider_cost_12_months) as pay_to_provider_cost_12_months,sum(pc.provider_cost_24_months) as pay_to_provider_cost_24_months, claimCountLast12MonthAggregator(pc.claim_activity_12_months) as pay_to_provider_claim_count_12_months from provider_costs_tmp pc")
+
+pay_to_prov_costs.registerTempTable("pay_to_prov_costs_tmp")
+
+
+
+var rend_prov_costs = sqlContext.sql("select * from provider_costs_tmp")
+
+rend_prov_cost = sqlContext.sql("select pc.*,max(pc.claim_activity_12_months) as rendering_provider_claim_activity_12_months,max(pc.claim_activity_24_months) as rendering_provider_claim_activity_24_months,sum(pc.provider_cost_12_months) as rendering_provider_cost_12_months,sum(pc.provider_cost_24_months) as rendering_provider_cost_24_months, claimCountLast12MonthAggregator(pc.claim_activity_12_months) as rendering_provider_claim_count_12_months from provider_costs_tmp pc")
+
+
+rend_prov_cost.registerTempTable("
+rend_prov_cost_tmp")
+
+
+
+var err_provider = sqlContext.sql("select * from err_provider)
+
+err_provider = sqlContext.sql("select ep.state,ep.provid,rc.*,pc.* from err_prov_tmp ep left join rend_prov_cost_tmp rc on ep.state = rc.state and ep.provid = rc.rendering_provider_id left join pay_to_prov_costs_tmp pc on ep.state = pc.state and ep.provid = pc.pay_to_provider_id")
+
+
+def getFirstNN(fs: List[() => String]): String = fs.iterator.map(_()).find(_ ne null).get
+
+newColumn output: ["all_claim_count_12_months"], function: { rendering, pay_to ->
+        return MoreObjects.firstNonNull(rendering, 0L) + MoreObjects.firstNonNull(pay_to, 0L)
+    }, args: ["rendering_provider_claim_count_12_months", "pay_to_provider_claim_count_12_months"],
+            type: "Long"
+    newColumn output: ["all_claim_cost_12_months"], function: { rendering, pay_to ->
+        return MoreObjects.firstNonNull(rendering, 0D) + MoreObjects.firstNonNull(pay_to, 0D)
+    }, args: ["rendering_provider_cost_12_months", "rendering_provider_cost_12_months"],
+            type: "Double"
+
+
+
+
+
+
