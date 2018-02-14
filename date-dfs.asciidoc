@@ -1,0 +1,101 @@
+machine name: V0901854
+Domain: markets.
+
+c001747
+
+import java.time._
+val s1 = LocalDate.parse("2012-05-31")
+val s2 = LocalDate.parse("2014-05-31")
+Then you have two options. First option, use the ChronoUnit objects directly:
+
+import java.time.temporal._
+ChronoUnit.MONTHS.between(s1, s2)   // the answer you are looking for
+Or create a Period object, which is used to represent periods of time.
+
+val p = Period.between(s1, s2)
+p.getMonths() // returns the number of months between the two dates
+
+
+import java.time._
+val s1 = LocalDate.parse("2012-05-31")
+val s2 = LocalDate.parse("2014-05-31")
+import java.time.temporal._
+ChronoUnit.MONTHS.between(s1, s2)
+
+
+
+
+
+
+val t1 = Timestamp.valueOf("2016-02-14 13:25:30") 
+val d1 = Date.valueOf("2015-07-31")
+val d2 = Date.valueOf("2016-07-30")
+val t1 = Timestamp.valueOf("2014-09-30 23:30:00")
+val t2 = Timestamp.valueOf("2015-09-16 12:00:00")
+val s1 = "2014-09-15 11:30:00"
+val s2 = "2015-10-01 00:00:00"
+val df = Seq((t1, d1, s1), (t2, d2, s2)).toDF("t", "d", "s")
+checkAnswer(df.select(months_between(col("t"), col("d"))), Seq(Row(-10.0), Row(7.0)))
+checkAnswer(df.selectExpr("months_between(t, s)"), Seq(Row(0.5), Row(-0.5)))
+
+
+import java.time._
+
+
+
+
+
+import org.apache.spark.sql.functions.udf 
+implicit def date2timestamp(date: java.util.Date) = new java.sql.Timestamp(date.getTime)
+
+val date = new java.util.Date
+
+val timestamp: java.sql.Timestamp = date
+
+def getTimestamp(date:Any) :java.sql.Timestamp = { 
+val format = new SimpleDateFormat("yyyy-MM-dd' 'HH:mm:ss") 
+if (date.toString() == "") return null else { 
+val d = format.parse(date.toString()); 
+val t = new Timestamp(d.getTime()); 
+
+return t 
+} 
+}
+
+def dateDiff(start:String,end:String):Int={
+val d1 = getTimestamp(start)
+val d2 = getTimestamp(end)
+val result = timestamp.after(d1) && timestamp.before(d2);
+if(result)
+return 1
+else
+return 0
+}
+val dateDiff_udf = udf(dateDiff(:String,:String))
+
+&&  "VEERA".equalsIgnoreCase("veera")
+
+def test(start:String,end:String,res:Int):Int={
+val d1 = Date.valueOf(start)
+val t1 = Timestamp.valueOf(end)
+val test = Seq((t1, d1, s1)).toDF("d","t")
+if(months_between(col("t"), col("d")) > 12 ) res else 0
+}
+
+val t1 = Timestamp.valueOf("2016-02-14 13:25:30") 
+val d1 = Date.valueOf("2015-07-31")
+val d2 = Date.valueOf("2015-02-16")
+val t1 = Timestamp.valueOf("2014-09-30 23:30:00")
+val t2 = Timestamp.valueOf("2015-09-16 12:00:00")
+val s1 = "2014-09-15 11:30:00"
+val s2 = "2015-10-01 00:00:00"
+val df = Seq((t1, d1, s1), (t2, d2, s2)).toDF("t", "d", "s")
+checkAnswer(df.select(months_between(col("t"), col("d"))), Seq(Row(-10.0), Row(7.0)))
+checkAnswer(df.selectExpr("months_between(t, s)"), Seq(Row(0.5), Row(-0.5)))
+
+
+import java.time._
+val s1 = LocalDate.parse("2018-02-14 13:25:30")
+val s2 = LocalDate.parse("2016-02-14 13:25:30")
+import java.time.temporal._
+ChronoUnit.MONTHS.between(s1, s2)
