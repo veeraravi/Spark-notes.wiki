@@ -1,5 +1,8 @@
 Welcome to the Spark-notes wiki!
 Complete RDD functions:
+
+
+https://github.com/anjijava16/HadoopRelatedBooks/blob/master/Hadoop%20Application%20Architectures%20By%20Mark%20Grover%20Jul%202015%20Orielly.pdf
 https://spark-test.github.io/sparksqldoc/
 https://learning.acm.org/webinar_pdfs/MateiZaharia_Webinar_121715.pdf
 http://asiandatascience.com/wp-content/uploads/2017/12/Data-Scientists-Guide-to-Apache-Spark.pdf
