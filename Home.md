@@ -1,4 +1,7 @@
 Welcome to the Spark-notes wiki!
+https://smtebooks.com/file/5785
+
+https://drive.google.com/uc?export=download&id=0B4hhbFaItiPxZW9XZk1GQ2toZUk
 Complete RDD functions:
 https://github.com/anjijava16/HadoopRelatedBooks
 https://hackernoon.com/managing-spark-partitions-with-coalesce-and-repartition-4050c57ad5c4
