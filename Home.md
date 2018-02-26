@@ -1,4 +1,7 @@
 Welcome to the Spark-notes wiki!
+
+
+ont_prov_Df = ont_prov_Df.filter(months_between(current_date(), col("create_date"))+1 > 12)
 https://smtebooks.com/file/5785
 https://github.com/apache/spark/blob/master/sql/core/src/test/scala/org/apache/spark/sql/DateFunctionsSuite.scala
 https://drive.google.com/uc?export=download&id=0B4hhbFaItiPxZW9XZk1GQ2toZUk
