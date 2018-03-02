@@ -1,6 +1,7 @@
 Welcome to the Spark-notes wiki!
-
-
+https://databricks.com/blog/2016/05/11/apache-spark-2-0-technical-preview-easier-faster-and-smarter.html
+http://cdn2.hubspot.net/hubfs/438089/notebooks/spark2.0/Whole-stage%20code%20generation.html
+https://databricks.com/blog/2016/05/23/apache-spark-as-a-compiler-joining-a-billion-rows-per-second-on-a-laptop.html
 ont_prov_Df = ont_prov_Df.filter(months_between(current_date(), col("create_date"))+1 > 12)
 
 http://xinhstechblog.blogspot.co.uk/2016/05/overview-of-spark-dataframe-api.html
