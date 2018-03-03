@@ -1,4 +1,10 @@
 Welcome to the Spark-notes wiki!
+
+https://www.wikitechy.com/tutorials/azure/azure-tutorial
+
+http://sqlandhadoop.com/spark-sql-dataframe/
+
+
 https://databricks.com/blog/2016/05/11/apache-spark-2-0-technical-preview-easier-faster-and-smarter.html
 http://cdn2.hubspot.net/hubfs/438089/notebooks/spark2.0/Whole-stage%20code%20generation.html
 https://databricks.com/blog/2016/05/23/apache-spark-as-a-compiler-joining-a-billion-rows-per-second-on-a-laptop.html
