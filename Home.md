@@ -1,5 +1,10 @@
 Welcome to the Spark-notes wiki!
 
+
+http://site.clairvoyantsoft.com/understanding-resource-allocation-configurations-spark-application/
+
+
+
 https://www.wikitechy.com/tutorials/azure/azure-tutorial
 
 http://sqlandhadoop.com/spark-sql-dataframe/
