@@ -1,5 +1,10 @@
 Welcome to the Spark-notes wiki!
 
+https://www.cloudkarafka.com/blog/2016-11-30-part1-kafka-for-beginners-what-is-apache-kafka.html
+http://cloudurable.com/blog/kafka-tutorial-v1/index.html
+http://cloudurable.com/blog/kafka-tutorial-kafka-producer/index.html
+https://www.javaworld.com/article/3060078/big-data/big-data-messaging-with-kafka-part-1.html
+https://www.javaworld.com/article/3060078/big-data/big-data-messaging-with-kafka-part-1.html?page=2
 
 http://site.clairvoyantsoft.com/understanding-resource-allocation-configurations-spark-application/
 
