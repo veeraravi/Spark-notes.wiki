@@ -1,5 +1,7 @@
 Welcome to the Spark-notes wiki!
 
+https://github.com/simplesteph/medium-blog-kafka-udemy
+
 https://www.cloudkarafka.com/blog/2016-11-30-part1-kafka-for-beginners-what-is-apache-kafka.html
 http://cloudurable.com/blog/kafka-tutorial-v1/index.html
 http://cloudurable.com/blog/kafka-tutorial-kafka-producer/index.html
