@@ -1,0 +1,69 @@
+date = date.withColumn("api_ts_utc",ts)
+date = date.select()
+ 
+import org.apache.spark.sql.functions.{udf, explode}
+
+val zip = udf((xs: Seq[String], ys: Seq[String]) => xs.zip(ys))
+
+df.withColumn("vars", explode(zip($"varA", $"varB"))).select(
+   $"userId", $"someString",
+   $"vars._1".alias("varA"), $"vars._2".alias("varB")).show
+ 
+ //var channelid = df3.select(explode($"output.value.value").as("facets"))
+ 
+ var facets = df3.select(explode($"output.value.value.facets.value").as("facet")) 
+ val chn = facets.select(explode($"facet.value.name.value").as("epg_channel_id"))
+ val counts = facets.select(explode($"facet.value.results.value").as("chncount"))
+ val cnts = counts.select(explode($"chncount.value.uniqueCount.value").as("fonse_session_id"))
+ 
+  val df2 = df1.select(explode($"batchesOutput").as("batches"),explode($"batches.output.HTTPClient_01OutputLane15121525507550").as("output"),explode($"output.header.values.date").as("api_ts_utc"))
+
+  
+  
+  
+  
+  val result2 = df2.select($"output",$"api_ts_utc",explode($"output.value.value.facets.value").as("facet"),$"output.value.value.facets.value.value.value.results.value.value.value.uniqueCount.value".as("count"))
+
+   val result2 = df2.select($"output",$"api_ts_utc",explode($"output.value.value.facets.value").as("facet"))
+
+   
+   val zipped = result2.withColumn("channel",explode(zip($"facet.value.name.value",$"facet.value.results.value"))).select($"api_ts_utc",$"channel._1".alias("epg_channel_id"),$"channel._2".alias("chncount"))
+   
+   
+   
+  val results3 = result2.select($"facet",$"api_ts_utc",explode($"facet.value.name.value").as("epg_channel_id"))
+  val results4 = results3.select($"api_ts_utc",$"epg_channel_id",$"facet.value.results.value".as("chncount"))
+  
+
+  
+  
+ df2.select($"output.value.value.facets.value".as("facet")).printSchema
+root
+ |-- facet: array (nullable = true)
+ |    |-- element: array (containsNull = true)
+ |    |    |-- element: struct (containsNull = true)
+ |    |    |    |-- $$hashKey: string (nullable = true)
+ |    |    |    |-- dqpath: string (nullable = true)
+ |    |    |    |-- sqpath: string (nullable = true)
+ |    |    |    |-- type: string (nullable = true)
+ |    |    |    |-- value: struct (nullable = true)
+ |    |    |    |    |-- name: struct (nullable = true)
+ |    |    |    |    |    |-- dqpath: string (nullable = true)
+ |    |    |    |    |    |-- sqpath: string (nullable = true)
+ |    |    |    |    |    |-- type: string (nullable = true)
+ |    |    |    |    |    |-- value: string (nullable = true)
+ |    |    |    |    |-- results: struct (nullable = true)
+ |    |    |    |    |    |-- dqpath: string (nullable = true)
+ |    |    |    |    |    |-- sqpath: string (nullable = true)
+ |    |    |    |    |    |-- type: string (nullable = true)
+ |    |    |    |    |    |-- value: array (nullable = true)
+ |    |    |    |    |    |    |-- element: struct (containsNull = true)
+ |    |    |    |    |    |    |    |-- dqpath: string (nullable = true)
+ |    |    |    |    |    |    |    |-- sqpath: string (nullable = true)
+ |    |    |    |    |    |    |    |-- type: string (nullable = true)
+ |    |    |    |    |    |    |    |-- value: struct (nullable = true)
+ |    |    |    |    |    |    |    |    |-- uniqueCount: struct (nullable = true)
+ |    |    |    |    |    |    |    |    |    |-- dqpath: string (nullable = true)
+ |    |    |    |    |    |    |    |    |    |-- sqpath: string (nullable = true)
+ |    |    |    |    |    |    |    |    |    |-- type: string (nullable = true)
+ |    |    |    |    |    |    |    |    |    |-- value: string (nullable = true)
