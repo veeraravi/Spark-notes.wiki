@@ -1,5 +1,9 @@
 Welcome to the Spark-notes wiki!
 
+https://docs.microsoft.com/en-us/azure/hdinsight/spark/apache-spark-streaming-overview
+
+
+
 https://github.com/simplesteph/medium-blog-kafka-udemy
 
 https://www.cloudkarafka.com/blog/2016-11-30-part1-kafka-for-beginners-what-is-apache-kafka.html
