@@ -8,3 +8,6 @@ https://sparkkb.wordpress.com/2015/05/04/save-javardd-to-hbase-using-saveasnewap
 
 https://hbase.apache.org/book.html#_sparksql_dataframes
 
+http://www.openkb.info/2015/01/how-to-use-scala-on-spark-to-load-data.html
+
+https://blog.cloudera.com/blog/2015/08/apache-spark-comes-to-apache-hbase-with-hbase-spark-module/
