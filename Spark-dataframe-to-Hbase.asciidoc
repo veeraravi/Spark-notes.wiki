@@ -1,0 +1,10 @@
+http://amithora.com/writing-spark-data-frame-to-hbase/
+
+https://github.com/mapr-demos/SparkStreamingHBaseExample/blob/master/src/main/scala/examples/HBaseReadRowWriteStats.scala
+
+https://github.com/mapr/hbase/blob/1.1.8-mapr-1703/hbase-spark/src/main/scala/org/apache/hadoop/hbase/spark/example/datasources/HBaseSource.scala
+
+https://sparkkb.wordpress.com/2015/05/04/save-javardd-to-hbase-using-saveasnewapihadoopdataset-spark-api-java-coding/
+
+https://hbase.apache.org/book.html#_sparksql_dataframes
+
