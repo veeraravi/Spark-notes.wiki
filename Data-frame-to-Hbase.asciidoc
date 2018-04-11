@@ -1,0 +1,23 @@
+https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-using-spark-query-hbase
+
+https://forums.databricks.com/questions/1449/how-to-i-write-data-out-to-hbase-from-spark.html
+
+https://sparkkb.wordpress.com/2015/05/05/read-hbase-table-data-and-create-sql-dataframe-using-spark-api-java-code/
+
+https://stackoverflow.com/questions/44111988/insert-spark-dataframe-into-hbase
+https://github.com/nerdammer/spark-hbase-connector/blob/master/examples/spark-2-0-scala-2-11-sample/src/main/scala/com/chetan/spark/custom/CustomHBaseReadWriteJob.scala
+http://bigdatatn.blogspot.co.uk/2017/05/save-javardd-to-hbase-table-using-spark.html
+
+
+https://stackoverflow.com/questions/23625896/writing-to-hbase-in-a-spark-job-a-conundrum-with-existential-types
+
+
+https://github.com/mapr-demos/SparkStreamingHBaseExample/blob/master/src/main/scala/examples/HBaseReadWrite.scala
+
+https://github.com/mapr-demos/SparkStreamingHBaseExample/blob/master/src/main/scala/examples/HBaseSensorStream.scala -----
+
+https://www.vidyasource.com/blog/2014/01/25/lighting-a-spark-with-hbase/
+
+https://henning.kropponline.de/2015/04/26/spark-streaming-with-kafka-hbase-example/
+
+http://www.opencore.com/blog/2016/10/efficient-bulk-load-of-hbase-using-spark/
