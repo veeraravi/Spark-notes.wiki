@@ -14,6 +14,8 @@ https://stackoverflow.com/questions/23625896/writing-to-hbase-in-a-spark-job-a-c
 
 https://github.com/mapr-demos/SparkStreamingHBaseExample/blob/master/src/main/scala/examples/HBaseReadWrite.scala
 
+https://github.com/mapr-demos/SparkStreamingHBaseExample/tree/master/src/main/scala/examples
+
 https://github.com/mapr-demos/SparkStreamingHBaseExample/blob/master/src/main/scala/examples/HBaseSensorStream.scala -----
 
 https://www.vidyasource.com/blog/2014/01/25/lighting-a-spark-with-hbase/
@@ -21,3 +23,16 @@ https://www.vidyasource.com/blog/2014/01/25/lighting-a-spark-with-hbase/
 https://henning.kropponline.de/2015/04/26/spark-streaming-with-kafka-hbase-example/
 
 http://www.opencore.com/blog/2016/10/efficient-bulk-load-of-hbase-using-spark/
+
+https://raw.githubusercontent.com/mapr-demos/SparkStreamingHBaseExample/master/src/main/scala/examples/HBaseReadRowWriteStats.scala
+
+https://stackoverflow.com/questions/40187793/writing-sparkrdd-to-a-hbase-table-using-scala
+
+https://stackoverflow.com/questions/45641797/unable-to-write-data-to-hbase-from-spark-scala-dataframe
+
+http://www.sethanil.com/bigdata/10-spark-hbase
+http://www.eaiesb.com/blogs/?p=513
+
+https://github.com/apache/hbase/tree/master/hbase-spark/src/main/scala/org/apache/hadoop/hbase/spark/example/hbasecontext
+
+https://github.com/apache/hbase/blob/master/hbase-spark/src/main/scala/org/apache/hadoop/hbase/spark/example/hbasecontext/HBaseBulkPutExample.scala
